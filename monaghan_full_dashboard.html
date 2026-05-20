@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monaghan GAA — Opposition Analysis | iGaelicCoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111111;--bg2:#1a1a1a;--bg3:#222222;
+  --blue:#4a90d9;--blue-dim:#1a3d6b;--blue-text:#7ab3e8;
+  --orange:#e8840a;--orange-dim:#3a2000;--orange-text:#f5a445;
+  --red:#e03a3a;--red-dim:#330d0d;--red-text:#f07070;
+  --amber:#f0c040;--amber-dim:#3a2d00;--amber-text:#f5d070;
+  --green:#3dba7a;--green-dim:#0d3320;--green-text:#6ddaa0;
+  --white:#ffffff;--cream:#e8e8e8;--muted:#888888;--faint:#444444;
+  --border:rgba(74,144,217,0.2);--border2:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--cream);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6;}
+
+/* NAV */
+.topnav{position:sticky;top:0;z-index:100;background:#0d0d0d;border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;}
+.topnav::-webkit-scrollbar{display:none;}
+.tnb{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .2s;}
+.tnb:hover{color:var(--cream);}
+.tnb.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+/* HEADER */
+.hdr{padding:48px 48px 36px;border-bottom:1px solid var(--border);background:repeating-linear-gradient(-55deg,transparent,transparent 40px,rgba(74,144,217,0.025) 40px,rgba(74,144,217,0.025) 41px);}
+.hdr-inner{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;}
+.hdr-left{}
+.report-kicker{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+.hdr-title{font-family:'Barlow Condensed',sans-serif;font-size:68px;font-weight:900;line-height:.9;text-transform:uppercase;letter-spacing:-1px;color:var(--white);}
+.hdr-title span{color:var(--blue);}
+.hdr-badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border:1px solid var(--border);color:var(--blue);}
+.badge-arm{border-color:rgba(232,132,10,.4);color:var(--orange-text);}
+.badge-der{border-color:rgba(224,58,58,.4);color:var(--red-text);}
+.hdr-right{text-align:right;}
+.meta-line{font-size:12px;color:var(--muted);margin-bottom:3px;}
+.meta-line strong{color:var(--cream);}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-top:12px;}
+
+/* CONTENT TABS */
+.tab{display:none;padding:36px 48px 64px;max-width:1200px;}
+.tab.active{display:block;}
+
+/* SECTION */
+.sec-kicker{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:-.2px;color:var(--white);margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.divider{height:1px;background:var(--border2);margin:28px 0;}
+
+/* METRIC CARDS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;}
+.mc{background:var(--bg2);border:1px solid var(--border2);padding:16px 18px;}
+.mc-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;}
+.mc-val{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;color:var(--blue);line-height:1;}
+.mc-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* INSIGHT BOXES */
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+.insight{border-left:3px solid var(--blue);padding:12px 16px;background:rgba(74,144,217,.06);font-size:13px;line-height:1.6;color:var(--cream);}
+.insight strong{color:var(--blue);}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px;}
+.tbl th{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);}
+.tbl td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+
+/* TAGS */
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
+.tag-red{background:rgba(192,57,43,.2);color:#e74c3c;border:1px solid rgba(192,57,43,.4);}
+.tag-blue{background:var(--blue-dim);color:var(--blue-text);border:1px solid rgba(74,144,217,.4);}
+.tag-amber{background:var(--amber-dim);color:var(--amber-text);border:1px solid rgba(240,192,64,.4);}
+.tag-green{background:var(--green-dim);color:var(--green-text);border:1px solid rgba(61,186,122,.4);}
+.tag-sub{background:var(--green-dim);color:var(--green-text);}
+.tag-off{background:var(--red-dim);color:var(--red-text);}
+
+/* MINI BARS */
+.bar-wrap{display:flex;flex-direction:column;gap:3px;min-width:90px;}
+.bar-row{display:flex;align-items:center;gap:4px;}
+.bar-dot{width:6px;height:6px;border-radius:1px;flex-shrink:0;}
+.bar-track{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:2px;}
+.bar-val{font-size:10px;color:var(--muted);width:28px;text-align:right;}
+
+/* GAME CELLS */
+.gcell{display:flex;flex-direction:column;gap:2px;align-items:flex-end;}
+.gnum{font-size:14px;font-weight:600;}
+.gsubs{display:flex;gap:4px;}
+.gs{font-size:10px;font-weight:600;padding:1px 5px;border-radius:2px;}
+.gs-hp{background:#0c2a4a;color:#4a90d9;}
+.gs-kp{background:#3a2d00;color:#f0c040;}
+
+/* DIFF BADGES */
+.diff{font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;display:inline-block;}
+.diff-up{background:var(--green-dim);color:var(--green);}
+.diff-dn{background:var(--red-dim);color:var(--red);}
+.diff-nt{background:rgba(255,255,255,.06);color:var(--muted);}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.col-card{background:var(--bg2);border:1px solid var(--border2);padding:18px 20px;}
+.col-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border2);}
+.col-title-arm{color:var(--orange-text);}
+.col-title-der{color:var(--red-text);}
+
+/* COUNTER BLOCKS */
+.counter{background:var(--bg2);border:1px solid var(--border2);padding:18px 22px;margin-bottom:12px;}
+.counter-head{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.num-pill{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--blue);border-radius:50%;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:#111;flex-shrink:0;}
+.counter-body{font-size:13px;color:#bbb;line-height:1.65;}
+
+/* PLAYER CARDS (profiles tab) */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;}
+.pcard{background:var(--bg2);border:1px solid var(--border2);overflow:hidden;}
+.pcard-head{display:flex;align-items:flex-end;gap:12px;padding:16px 18px 12px;background:var(--bg3);border-bottom:1px solid var(--border2);}
+.p-number{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:rgba(74,144,217,.15);line-height:1;}
+.p-info{}
+.p-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;color:var(--white);line-height:1;}
+.p-role{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;font-weight:600;}
+.pcard-body{padding:14px 18px;}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;}
+.pstat{text-align:center;padding:8px 4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);}
+.pstat-val{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--blue);}
+.pstat-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:1px;}
+.p-note{font-size:12px;color:#aaa;line-height:1.6;padding-top:10px;border-top:1px solid rgba(255,255,255,.05);}
+
+/* TIMELINE */
+.tl-controls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;align-items:center;}
+.tl-grp-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-right:2px;}
+.tl-btn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border:1px solid var(--border2);background:none;color:var(--muted);cursor:pointer;}
+.tl-btn.active{background:rgba(74,144,217,.15);color:var(--blue);border-color:rgba(74,144,217,.5);}
+.tl-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
+.tl-leg{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);}
+.tl-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.pgrid-tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:7px;margin-bottom:14px;}
+.pb{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border2);background:none;color:var(--muted);cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;}
+.pb:hover{background:rgba(255,255,255,.03);}
+.pb.active{background:rgba(74,144,217,.1);color:var(--white);border-color:rgba(74,144,217,.5);}
+.pb-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.tl-obs{border-left:3px solid;padding:10px 14px;margin-bottom:8px;font-size:13px;color:#bbb;line-height:1.6;}
+.tl-obs strong{color:var(--white);}
+
+/* SCORE GRID */
+.score-section{background:var(--bg2);border:1px solid var(--border2);padding:20px 22px;margin-bottom:16px;}
+.score-header{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border2);}
+.score-bar{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+.score-name{font-size:13px;color:var(--cream);width:130px;flex-shrink:0;}
+.score-track{flex:1;height:6px;background:rgba(255,255,255,.07);border-radius:0;}
+.score-fill{height:100%;}
+.score-val{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--white);width:36px;text-align:right;}
+
+/* LINEUP */
+.lineup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.lineup-card{background:var(--bg2);border:1px solid var(--border2);padding:16px 18px;}
+.lineup-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border2);}
+.lineup-player{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;}
+.lineup-player:last-child{border-bottom:none;}
+.lp-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--blue);width:20px;flex-shrink:0;}
+.lp-name{flex:1;color:var(--cream);}
+.lp-pos{font-size:10px;color:var(--muted);}
+.sub-list{margin-top:12px;padding-top:10px;border-top:1px solid var(--border2);font-size:12px;color:var(--muted);line-height:1.8;}
+.sub-list strong{color:var(--cream);}
+
+@media(max-width:768px){
+  .hdr{padding:28px 20px 24px;}
+  .hdr-title{font-size:44px;}
+  .tab{padding:24px 20px 48px;}
+  .metrics{grid-template-columns:1fr 1fr;}
+  .insight-grid,.two-col,.pgrid,.lineup-grid{grid-template-columns:1fr;}
+  .tbl{font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-left">
+      <div class="report-kicker">Opposition Analysis · iGaelicCoach</div>
+      <div class="hdr-title">Monaghan<span>GAA</span></div>
+      <div class="hdr-badges">
+        <span class="badge">Ulster SFC 2025</span>
+        <span class="badge badge-arm">v Armagh</span>
+        <span class="badge badge-der">v Derry</span>
+        <span class="badge" style="border-color:rgba(255,255,255,.2);color:var(--muted);">445 possessions tracked</span>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="meta-line"><strong>Data source:</strong> Nacsport possession tracking</div>
+      <div class="meta-line"><strong>Games:</strong> 2 · Both went to extra time</div>
+      <div class="meta-line"><strong>Players tracked:</strong> 20+</div>
+      <div class="meta-line"><strong>Confirmed:</strong> Full team sheets &amp; sub times</div>
+      <div class="brand">iGaelicCoach</div>
+    </div>
+  </div>
+</div>
+
+<nav class="topnav">
+  <button class="tnb active" onclick="showTab('overview',this)">Overview</button>
+  <button class="tnb" onclick="showTab('possession',this)">Possession Table</button>
+  <button class="tnb" onclick="showTab('players',this)">Player Profiles</button>
+  <button class="tnb" onclick="showTab('timeline',this)">Possession Timeline</button>
+  <button class="tnb" onclick="showTab('lineups',this)">Team Sheets</button>
+  <button class="tnb" onclick="showTab('scoring',this)">Scoring</button>
+  <button class="tnb" onclick="showTab('intel',this)">Coaching Intel</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1 — OVERVIEW
+══════════════════════════════════════════════ -->
+<div class="tab active" id="tab-overview">
+
+  <div class="sec-kicker">Team summary</div>
+  <div class="sec-title">Monaghan at a glance</div>
+
+  <div class="metrics">
+    <div class="mc"><div class="mc-lbl">Total possessions</div><div class="mc-val">445</div><div class="mc-sub">278 vs Armagh · 167 vs Derry</div></div>
+    <div class="mc"><div class="mc-lbl">Hand pass rate (Armagh)</div><div class="mc-val" style="color:var(--orange-text);">86%</div><div class="mc-sub">240 of 278 possessions</div></div>
+    <div class="mc"><div class="mc-lbl">Hand pass rate (Derry)</div><div class="mc-val" style="color:var(--red-text);">72%</div><div class="mc-sub">120 of 167 possessions</div></div>
+    <div class="mc"><div class="mc-lbl">Core ball carriers</div><div class="mc-val">6</div><div class="mc-sub">Carry 60%+ of all possession</div></div>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight"><strong>Possession system, not direct play.</strong> Monaghan build through short, close-range hand passing via a defined recycling core. The structure is deliberate — 86% hand pass vs Armagh is not incidental.</div>
+    <div class="insight"><strong>Adaptable under pressure.</strong> The jump from 11% to 26% kick pass rate vs Derry shows tactical intelligence. When hand-pass pressed they shift their distribution method — Ward and Beggan as the key change agents.</div>
+    <div class="insight"><strong>Concentrated carrier profile.</strong> O'Hanlon (55), McCarthy (46), Bannigan (42) and McCarville (33) alone account for 176 of 445 possessions (40%). Disrupting these four breaks the system.</div>
+    <div class="insight"><strong>Clear role separation.</strong> Stark split between pure hand-pass recyclers (Bannigan, McCarville, Gallagher, McCarthy) and designated kickers (Beggan, Ward, Carey, McCarron, Mooney).</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-kicker">Pass distribution</div>
+  <div class="sec-title">Overall pass type by game</div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-title col-title-arm">vs Armagh — pass breakdown</div>
+      <div style="margin-bottom:8px;">
+        <div class="score-bar"><span class="score-name">Hand pass</span><div class="score-track"><div class="score-fill" style="width:86%;background:#4a90d9;"></div></div><span class="score-val" style="color:#4a90d9;">240</span></div>
+        <div class="score-bar"><span class="score-name">Kick pass</span><div class="score-track"><div class="score-fill" style="width:11%;background:#f0c040;"></div></div><span class="score-val" style="color:#f0c040;">30</span></div>
+        <div class="score-bar"><span class="score-name">Other / solo</span><div class="score-track"><div class="score-fill" style="width:3%;background:#e03a3a;"></div></div><span class="score-val" style="color:#e03a3a;">8</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Total: 278 possessions · Game ran to ~124 mins (ET)</div>
+    </div>
+    <div class="col-card">
+      <div class="col-title col-title-der">vs Derry — pass breakdown</div>
+      <div style="margin-bottom:8px;">
+        <div class="score-bar"><span class="score-name">Hand pass</span><div class="score-track"><div class="score-fill" style="width:72%;background:#4a90d9;"></div></div><span class="score-val" style="color:#4a90d9;">120</span></div>
+        <div class="score-bar"><span class="score-name">Kick pass</span><div class="score-track"><div class="score-fill" style="width:26%;background:#f0c040;"></div></div><span class="score-val" style="color:#f0c040;">44</span></div>
+        <div class="score-bar"><span class="score-name">Other / solo</span><div class="score-track"><div class="score-fill" style="width:2%;background:#e03a3a;"></div></div><span class="score-val" style="color:#e03a3a;">3</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">Total: 167 possessions · Game ran to ~134 mins (ET)</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-kicker">Key tactical shifts</div>
+  <div class="sec-title">What changed between games</div>
+  <table class="tbl">
+    <thead><tr><th>Metric</th><th>vs Armagh</th><th>vs Derry</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td>Total possessions</td><td style="color:var(--orange-text);">278</td><td style="color:var(--red-text);">167</td><td><span class="diff diff-dn">−111</span></td></tr>
+      <tr><td>Hand pass rate</td><td style="color:var(--orange-text);">86%</td><td style="color:var(--red-text);">72%</td><td><span class="diff diff-dn">−14pp</span></td></tr>
+      <tr><td>Kick pass rate</td><td style="color:var(--orange-text);">11%</td><td style="color:var(--red-text);">26%</td><td><span class="diff diff-up">+15pp</span></td></tr>
+      <tr><td>D. Ward kick passes</td><td style="color:var(--orange-text);">0</td><td style="color:var(--red-text);">9</td><td><span class="diff diff-up">+9</span></td></tr>
+      <tr><td>R. Beggan kick passes</td><td style="color:var(--orange-text);">1</td><td style="color:var(--red-text);">6</td><td><span class="diff diff-up">+5</span></td></tr>
+      <tr><td>S. O'Hanlon touches</td><td style="color:var(--orange-text);">36</td><td style="color:var(--red-text);">19</td><td><span class="diff diff-dn">−17</span></td></tr>
+      <tr><td>S. O'Hanlon HP%</td><td style="color:var(--orange-text);">89%</td><td style="color:var(--red-text);">63%</td><td><span class="diff diff-dn">−26pp</span></td></tr>
+      <tr><td>Players with 10+ touches</td><td style="color:var(--orange-text);">10</td><td style="color:var(--red-text);">7</td><td><span class="diff diff-dn">−3</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 2 — POSSESSION TABLE
+══════════════════════════════════════════════ -->
+<div class="tab" id="tab-possession">
+  <div class="sec-kicker">All tracked players</div>
+  <div class="sec-title">Possession table — Armagh · Derry · Combined</div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center;">
+    <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--orange);display:inline-block;"></span>Armagh touches</span>
+    <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--red);display:inline-block;"></span>Derry touches</span>
+    <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#4a90d9;display:inline-block;"></span>Hand pass %</span>
+    <span style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#f0c040;display:inline-block;"></span>Kick pass %</span>
+  </div>
+
+  <table class="tbl" style="table-layout:fixed;">
+    <thead>
+      <tr>
+        <th style="width:130px;">Player</th>
+        <th style="width:72px;">Role</th>
+        <th style="text-align:right;width:88px;">Armagh</th>
+        <th style="text-align:right;width:88px;">Derry</th>
+        <th style="text-align:right;width:54px;">Total</th>
+        <th style="text-align:right;width:52px;">+/−</th>
+        <th style="min-width:110px;">HP / KP</th>
+      </tr>
+    </thead>
+    <tbody id="poss-tbody">
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 3 — PLAYER PROFILES
+══════════════════════════════════════════════ -->
+<div class="tab" id="tab-players">
+  <div class="sec-kicker">Individual analysis</div>
+  <div class="sec-title">Key player profiles</div>
+  <div class="pgrid" id="player-cards-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 4 — POSSESSION TIMELINE
+══════════════════════════════════════════════ -->
+<div class="tab" id="tab-timeline">
+  <div class="sec-kicker">Influence over time</div>
+  <div class="sec-title">Possession by 15-minute period</div>
+
+  <div class="tl-controls">
+    <span class="tl-grp-lbl">Game</span>
+    <button class="tl-btn active" onclick="tlGame('both',this)">Both</button>
+    <button class="tl-btn" onclick="tlGame('armagh',this)">vs Armagh</button>
+    <button class="tl-btn" onclick="tlGame('derry',this)">vs Derry</button>
+    <span class="tl-grp-lbl" style="margin-left:14px;">Chart</span>
+    <button class="tl-btn active" id="tl-line" onclick="tlType('line',this)">Line</button>
+    <button class="tl-btn" id="tl-bar" onclick="tlType('bar',this)">Bar</button>
+  </div>
+
+  <div class="tl-legend" id="tl-legend">
+    <span class="tl-leg"><span class="tl-sq" style="background:var(--orange);"></span>vs Armagh (solid)</span>
+    <span class="tl-leg"><span class="tl-sq" style="background:var(--red);"></span>vs Derry (dashed)</span>
+  </div>
+
+  <div class="pgrid-tl" id="tl-btns"></div>
+
+  <div style="position:relative;width:100%;height:320px;margin-bottom:10px;">
+    <canvas id="tlChart" role="img" aria-label="Possession trend by 15-minute period"></canvas>
+  </div>
+  <div style="font-size:11px;color:var(--muted);margin-bottom:24px;">Possessions per 15-min period · Armagh game ~124 mins (ET) · Derry game ~134 mins (ET) · Halftime gap removed from game clock</div>
+
+  <div class="divider"></div>
+  <div class="sec-kicker">Player observations</div>
+  <div id="tl-obs-container"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 5 — TEAM SHEETS
+══════════════════════════════════════════════ -->
+<div class="tab" id="tab-lineups">
+  <div class="sec-kicker">Confirmed team sheets</div>
+  <div class="sec-title">Starting XVs, subs &amp; positions</div>
+
+  <div class="lineup-grid">
+    <div class="lineup-card">
+      <div class="lineup-title col-title-arm">vs Armagh — Starting XV</div>
+      <div class="lineup-player"><span class="lp-num">1</span><span class="lp-name">R. Beggan</span><span class="lp-pos">GK</span></div>
+      <div class="lineup-player"><span class="lp-num">2</span><span class="lp-name">K. Lavelle</span><span class="lp-pos">Corner back</span></div>
+      <div class="lineup-player"><span class="lp-num">3</span><span class="lp-name">D. Byrne</span><span class="lp-pos">Full back</span></div>
+      <div class="lineup-player"><span class="lp-num">4</span><span class="lp-name">R. O'Toole</span><span class="lp-pos">Corner back</span></div>
+      <div class="lineup-player"><span class="lp-num">5</span><span class="lp-name">A. Carey</span><span class="lp-pos">Wing back</span></div>
+      <div class="lineup-player"><span class="lp-num">6</span><span class="lp-name">D. Ward</span><span class="lp-pos">Wing back</span></div>
+      <div class="lineup-player"><span class="lp-num">7</span><span class="lp-name">C. McCarthy</span><span class="lp-pos">Half back</span></div>
+      <div class="lineup-player"><span class="lp-num">8</span><span class="lp-name">M. McCarville</span><span class="lp-pos">Midfielder</span></div>
+      <div class="lineup-player"><span class="lp-num">9</span><span class="lp-name">K. Gallagher</span><span class="lp-pos">Midfielder</span></div>
+      <div class="lineup-player"><span class="lp-num">10</span><span class="lp-name">B. McCaul</span><span class="lp-pos">Half forward</span></div>
+      <div class="lineup-player"><span class="lp-num">11</span><span class="lp-name">M. Bannigan</span><span class="lp-pos">Half forward</span></div>
+      <div class="lineup-player"><span class="lp-num">12</span><span class="lp-name">O. McGorman</span><span class="lp-pos">Half forward</span></div>
+      <div class="lineup-player"><span class="lp-num">13</span><span class="lp-name">S. O'Hanlon</span><span class="lp-pos">Full forward</span></div>
+      <div class="lineup-player"><span class="lp-num">14</span><span class="lp-name">A. Woods</span><span class="lp-pos">Full forward</span></div>
+      <div class="lineup-player"><span class="lp-num">15</span><span class="lp-name">D. Garland</span><span class="lp-pos">Full forward</span></div>
+      <div class="sub-list">
+        <strong>Subs (normal time):</strong><br>
+        McElearney for <strong>Ward</strong> (45 — HT) · McCarron for <strong>Garland</strong> (45) · McAnespie for <strong>McGorman</strong> (45) · Mooney for <strong>McCaul</strong> (51)<br>
+        <span style="color:#555;font-size:11px;"><strong>Extra time:</strong> Maguire for Lavelle (77) · Hanratty for Woods (80) · Mohan for Gallagher (84)</span>
+      </div>
+    </div>
+    <div class="lineup-card">
+      <div class="lineup-title col-title-der">vs Derry — Starting XV</div>
+      <div class="lineup-player"><span class="lp-num">1</span><span class="lp-name">R. Beggan</span><span class="lp-pos">GK</span></div>
+      <div class="lineup-player"><span class="lp-num">2</span><span class="lp-name">K. Lavelle</span><span class="lp-pos">Corner back</span></div>
+      <div class="lineup-player"><span class="lp-num">3</span><span class="lp-name">R. O'Toole</span><span class="lp-pos">Corner back</span></div>
+      <div class="lineup-player"><span class="lp-num">4</span><span class="lp-name">D. Byrne</span><span class="lp-pos">Full back</span></div>
+      <div class="lineup-player"><span class="lp-num">5</span><span class="lp-name">C. Dowd</span><span class="lp-pos">Wing back</span></div>
+      <div class="lineup-player"><span class="lp-num">6</span><span class="lp-name">D. Ward</span><span class="lp-pos">Wing back</span></div>
+      <div class="lineup-player"><span class="lp-num">7</span><span class="lp-name">A. Carey</span><span class="lp-pos">Half back</span></div>
+      <div class="lineup-player"><span class="lp-num">8</span><span class="lp-name">M. McCarville</span><span class="lp-pos">Midfielder</span></div>
+      <div class="lineup-player"><span class="lp-num">9</span><span class="lp-name">L. Kelly</span><span class="lp-pos">Midfielder</span></div>
+      <div class="lineup-player"><span class="lp-num">10</span><span class="lp-name">K. Gallagher</span><span class="lp-pos">Half forward</span></div>
+      <div class="lineup-player"><span class="lp-num">11</span><span class="lp-name">M. Bannigan</span><span class="lp-pos">Half forward</span></div>
+      <div class="lineup-player"><span class="lp-num">12</span><span class="lp-name">S. O'Hanlon</span><span class="lp-pos">Half forward</span></div>
+      <div class="lineup-player"><span class="lp-num">13</span><span class="lp-name">C. McCarthy</span><span class="lp-pos">Full forward</span></div>
+      <div class="lineup-player"><span class="lp-num">14</span><span class="lp-name">A. Woods</span><span class="lp-pos">Full forward</span></div>
+      <div class="lineup-player"><span class="lp-num">15</span><span class="lp-name">S. Mooney</span><span class="lp-pos">Full forward</span></div>
+      <div class="sub-list">
+        <strong>Subs (normal time):</strong><br>
+        McCaul for <strong>Kelly</strong> (45 — HT) · Garland for <strong>Mooney</strong> (45) · McGorman for <strong>Carey</strong> (51) · McCarron for <strong>Woods</strong> (55) · McElearney for <strong>Lavelle</strong> (60 — FT)<br>
+        <span style="color:#555;font-size:11px;"><strong>Extra time:</strong> Hanratty for Gallagher (75) · McAnespie for O'Hanlon (HT ET) · S.Hanratty for Dowd (88)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-kicker">Structural differences</div>
+  <div class="sec-title">How the XV changed between games</div>
+  <table class="tbl">
+    <thead><tr><th>Player</th><th>vs Armagh</th><th>vs Derry</th><th>Possession impact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>D. Ward</strong></td><td style="color:var(--orange-text);">Started #6 wing back · off HT (45)</td><td style="color:var(--red-text);">Started #6 wing back · full game</td><td>Armagh data = first half only. Derry = full picture</td></tr>
+      <tr><td><strong>A. Carey</strong></td><td style="color:var(--orange-text);">Started #5 wing back</td><td style="color:var(--red-text);">Started #7 half back · off 51</td><td>Different role + earlier sub explains Derry drop-off</td></tr>
+      <tr><td><strong>J. McCarron</strong></td><td style="color:var(--orange-text);">Sub on 45 (for Garland)</td><td style="color:var(--red-text);">Sub on 55 (for Woods)</td><td>Zero pre-60 possession both games fully explained</td></tr>
+      <tr><td><strong>S. Mooney</strong></td><td style="color:var(--orange-text);">Sub on 51 (for McCaul)</td><td style="color:var(--red-text);">Started #15 · off 45 (for Garland)</td><td>Late Armagh profile vs early Derry profile</td></tr>
+      <tr><td><strong>L. Kelly</strong></td><td style="color:var(--orange-text);">Did not feature</td><td style="color:var(--red-text);">Started #9 · off HT (for McCaul)</td><td>Single Derry appearance in data explained</td></tr>
+      <tr><td><strong>B. McCaul</strong></td><td style="color:var(--orange-text);">Started #10 · off 51</td><td style="color:var(--red-text);">Sub on HT (for Kelly)</td><td>Low volume both games — limited pitch time each</td></tr>
+      <tr><td><strong>D. Garland</strong></td><td style="color:var(--orange-text);">Started #15 · off 45</td><td style="color:var(--red-text);">Sub on 45 (for Mooney)</td><td>First half Armagh only · Second half Derry only</td></tr>
+      <tr><td><strong>C. Dowd</strong></td><td style="color:var(--orange-text);">Did not feature</td><td style="color:var(--red-text);">Started #5 · ET appearance</td><td>Derry-only appearance in dataset</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 6 — SCORING
+══════════════════════════════════════════════ -->
+<div class="tab" id="tab-scoring">
+  <div class="sec-kicker">Match scoring</div>
+  <div class="sec-title">Monaghan scoring returns</div>
+
+  <div class="two-col">
+    <div class="score-section">
+      <div class="score-header" style="color:var(--orange-text);">vs Armagh — Monaghan scorers</div>
+      <div class="score-bar"><span class="score-name">S. O'Hanlon</span><div class="score-track"><div class="score-fill" style="width:100%;background:#4a90d9;"></div></div><span class="score-val">0-6</span></div>
+      <div class="score-bar"><span class="score-name">C. McCarthy</span><div class="score-track"><div class="score-fill" style="width:67%;background:#4a90d9;"></div></div><span class="score-val">0-4</span></div>
+      <div class="score-bar"><span class="score-name">J. McCarron</span><div class="score-track"><div class="score-fill" style="width:50%;background:#e8a020;"></div></div><span class="score-val">0-3</span></div>
+      <div class="score-bar"><span class="score-name">O. McGorman</span><div class="score-track"><div class="score-fill" style="width:33%;background:#4a90d9;"></div></div><span class="score-val">0-2</span></div>
+      <div class="score-bar"><span class="score-name">R. Beggan</span><div class="score-track"><div class="score-fill" style="width:33%;background:#e8a020;"></div></div><span class="score-val">0-2</span></div>
+      <div class="score-bar"><span class="score-name">A. Woods</span><div class="score-track"><div class="score-fill" style="width:33%;background:#4a90d9;"></div></div><span class="score-val">0-2</span></div>
+      <div class="score-bar"><span class="score-name">M. Bannigan</span><div class="score-track"><div class="score-fill" style="width:33%;background:#4a90d9;"></div></div><span class="score-val">0-2</span></div>
+      <div class="score-bar"><span class="score-name">M. McCarville</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">R. O'Toole</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">A. Carey</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">D. Garland</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--border2);">O'Hanlon 1tp · McCarron tp · Beggan 2tpf · Woods tp · Bannigan 1f</div>
+    </div>
+    <div class="score-section">
+      <div class="score-header" style="color:var(--red-text);">vs Derry — Monaghan scorers</div>
+      <div class="score-bar"><span class="score-name">M. Bannigan</span><div class="score-track"><div class="score-fill" style="width:100%;background:#4a90d9;"></div></div><span class="score-val">1-5</span></div>
+      <div class="score-bar"><span class="score-name">R. Beggan</span><div class="score-track"><div class="score-fill" style="width:75%;background:#e8a020;"></div></div><span class="score-val">0-6</span></div>
+      <div class="score-bar"><span class="score-name">J. McCarron</span><div class="score-track"><div class="score-fill" style="width:50%;background:#e8a020;"></div></div><span class="score-val">0-3</span></div>
+      <div class="score-bar"><span class="score-name">A. Woods</span><div class="score-track"><div class="score-fill" style="width:50%;background:#4a90d9;"></div></div><span class="score-val">0-3</span></div>
+      <div class="score-bar"><span class="score-name">M. McCarville</span><div class="score-track"><div class="score-fill" style="width:50%;background:#4a90d9;"></div></div><span class="score-val">0-3</span></div>
+      <div class="score-bar"><span class="score-name">D. Ward</span><div class="score-track"><div class="score-fill" style="width:50%;background:#4a90d9;"></div></div><span class="score-val">0-3</span></div>
+      <div class="score-bar"><span class="score-name">C. McCarthy</span><div class="score-track"><div class="score-fill" style="width:33%;background:#4a90d9;"></div></div><span class="score-val">0-2</span></div>
+      <div class="score-bar"><span class="score-name">K. Gallagher</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">S. Mooney</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">D. Garland</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">O. McGorman</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div class="score-bar"><span class="score-name">B. McCaul</span><div class="score-track"><div class="score-fill" style="width:17%;background:#4a90d9;"></div></div><span class="score-val">0-1</span></div>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid var(--border2);">Bannigan 1-5 (2f) · Beggan 3tpf · McCarron 1tp sideline 1f · Ward 1tp · McCarthy 2tp · Woods tp</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-kicker">Scoring patterns</div>
+  <div class="sec-title">Key scoring observations</div>
+  <div class="insight-grid">
+    <div class="insight"><strong>Bannigan steps up vs Derry.</strong> 0-2 vs Armagh to 1-5 vs Derry — a massive scoring leap. His goal and five points make him Monaghan's top outfield scorer in that game despite being primarily a possession recycler.</div>
+    <div class="insight"><strong>Beggan is a major scoring weapon.</strong> 0-2 vs Armagh, 0-6 vs Derry from placed balls and long-range frees. His kick pass rate (58%) combines with his scoring to make him dangerous at restarts.</div>
+    <div class="insight"><strong>O'Hanlon leads from play vs Armagh.</strong> 0-6 including a tp, all from play. The highest-possession player is also the highest scorer — central to both possession and scoring systems.</div>
+    <div class="insight"><strong>McCarron delivers off the bench.</strong> 0-3 in both games coming on as a sub. High kick pass rate (40%) + scoring return confirms he is a game-changing impact substitute, not just a possession player.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 7 — COACHING INTEL
+══════════════════════════════════════════════ -->
+<div class="tab" id="tab-intel">
+  <div class="sec-kicker">Defensive strategy</div>
+  <div class="sec-title">Coaching intelligence &amp; exploitation points</div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">1</span>Shut down the inner recycling triangle</div><div class="counter-body">O'Hanlon, Bannigan and McCarville are the engine — 176 combined possessions. Without free access to these three, Monaghan's recycling rhythm breaks down. Assign pressure-man roles simultaneously and force them into kick passes they are poorly equipped to deliver. McCarthy is equally suppressible at 93% hand pass.</div></div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">2</span>Gallagher and McElearney are safe press targets</div><div class="counter-body">Gallagher: 100% hand pass across 28 tracked possessions — never kicked the ball once in either game. McElearney: 100% hand pass, 9 touches. Both players will never kick in behind. Pressing either carries zero risk of conceding a long ball. Ideal players for a press trap to spring on.</div></div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">3</span>Ward's early role tells you the game plan</div><div class="counter-body">Ward started at wing-back (#6) both games. If he is getting early kick passes and operating in wide areas, Monaghan are in adaptive mode — likely responding to your press. If quiet early, they're in full hand-pass system mode. Note his Armagh data is first-half only (subbed HT) — his Derry profile is the real picture with 21 touches and 9 kick passes.</div></div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">4</span>Force Beggan's short kick-out options and contest long</div><div class="counter-body">Beggan is Monaghan's primary long kicker (58% kick pass rate, scored 0-6 vs Derry from placed balls). His restart strategy shifted significantly — 1 kick pass vs Armagh, 6 vs Derry. Pressing his short kick-out outlets or winning the long ball contest disrupts their clean possession transitions from restarts and removes a scoring weapon.</div></div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">5</span>Prepare for McCarron from the bench — he is a genuine threat</div><div class="counter-body">McCarron confirmed sub in both games (on at 45 min vs Armagh, 55 min vs Derry). He is not a recycler. With 40% kick pass rate and 0-3 scored in both games, he changes the nature of Monaghan's attack when introduced. Track him from warm-up. When he comes on, treat him as a scoring threat, not a possession player.</div></div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">6</span>Bannigan is a scoring threat — not just a recycler</div><div class="counter-body">1-5 vs Derry (2f) from a player categorised as a possession recycler at 88% hand pass is a significant threat. He can score from distance and from play. Do not treat him as possession-only — his scoring output vs Derry is the highest of any outfield player in the two games.</div></div>
+
+  <div class="counter"><div class="counter-head"><span class="num-pill">7</span>Monaghan adapt — don't assume the system is fixed</div><div class="counter-body">The shift from 11% to 26% kick pass driven by Ward, O'Hanlon, Beggan and Carey changing roles shows genuine game intelligence. A well-set press that stops the hand pass will not simply cause turnovers — Monaghan will adjust. Key kick outlets when they go direct: Ward (wing back), Carey (half back), Mooney (when on), Beggan (GK).</div></div>
+
+  <div class="divider"></div>
+  <div class="sec-kicker">Priority marking</div>
+  <div class="sec-title">Threat level summary</div>
+  <table class="tbl">
+    <thead><tr><th>Player</th><th>Threat tier</th><th>Primary concern</th><th>Defensive instruction</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S. O'Hanlon</strong></td><td><span class="tag tag-red">Priority 1</span></td><td>55 touches · 0-6 vs Armagh</td><td>Man-mark or constant pressure — key to breaking system</td></tr>
+      <tr><td><strong>M. Bannigan</strong></td><td><span class="tag tag-red">Priority 1</span></td><td>42 touches · 1-5 vs Derry</td><td>Can score as well as recycle — cannot allow free possession</td></tr>
+      <tr><td><strong>C. McCarthy</strong></td><td><span class="tag tag-red">Priority 1</span></td><td>46 touches · 93% HP · 0-4 vs Armagh</td><td>Press hard — no kick-pass escape route</td></tr>
+      <tr><td><strong>D. Ward</strong></td><td><span class="tag tag-amber">Tactical watch</span></td><td>Game-plan indicator · 9 kick passes vs Derry</td><td>His early usage signals which Monaghan you're facing</td></tr>
+      <tr><td><strong>J. McCarron</strong></td><td><span class="tag tag-amber">Impact sub</span></td><td>40% KP · 0-3 both games from bench</td><td>Track from warm-up — scoring threat when introduced</td></tr>
+      <tr><td><strong>R. Beggan</strong></td><td><span class="tag tag-amber">Tactical watch</span></td><td>0-6 vs Derry · 58% KP</td><td>Contest kick-out targets · be alert to direct scores</td></tr>
+      <tr><td><strong>K. Gallagher</strong></td><td><span class="tag tag-green">Press target</span></td><td>100% HP · never kicked in either game</td><td>Press aggressively — zero risk of long ball response</td></tr>
+      <tr><td><strong>D. McElearney</strong></td><td><span class="tag tag-green">Press target</span></td><td>100% HP · pure conduit role</td><td>Press with no risk of kick response</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="margin-top:48px;padding:18px 48px;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);">
+  <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);">iGaelicCoach</span>
+  <span>Nacsport possession tracking · 445 possessions · Confirmed team sheets Ulster SFC 2025</span>
+  <span>Confidential — coaching staff only</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── TAB NAVIGATION ──
+function showTab(id, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tnb').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if(el) el.classList.add('active');
+  if(id === 'possession' && !possBuilt) buildPossTable();
+  if(id === 'players' && !cardsBuilt) buildPlayerCards();
+  if(id === 'timeline' && !tlBuilt) { tlBuildBtns(); tlRender(); tlBuilt = true; }
+}
+
+// ── POSSESSION DATA ──
+const PDATA = [
+  {name:"S. O'Hanlon", role:"Half fwd", armHP:32,armKP:2,armOt:2, derHP:12,derKP:7,derOt:0, group:"recycler"},
+  {name:"C. McCarthy",  role:"Full fwd", armHP:29,armKP:2,armOt:0, derHP:14,derKP:0,derOt:1, group:"recycler"},
+  {name:"M. Bannigan",  role:"Half fwd", armHP:23,armKP:2,armOt:0, derHP:14,derKP:3,derOt:0, group:"recycler"},
+  {name:"M. McCarville",role:"Midfielder",armHP:22,armKP:1,armOt:0, derHP:8,derKP:2,derOt:0,  group:"recycler"},
+  {name:"A. Carey",     role:"Wing back", armHP:18,armKP:6,armOt:0, derHP:3,derKP:4,derOt:1,  group:"kicker"},
+  {name:"D. Ward",      role:"Wing back", armHP:7,armKP:0,armOt:1,  derHP:12,derKP:9,derOt:0, group:"kicker", subNote:"Off HT vs Armagh"},
+  {name:"K. Gallagher", role:"Midfielder",armHP:18,armKP:0,armOt:0, derHP:10,derKP:0,derOt:0, group:"recycler"},
+  {name:"A. Woods",     role:"Full fwd",  armHP:15,armKP:2,armOt:0, derHP:7,derKP:1,derOt:0,  group:"recycler"},
+  {name:"K. Lavelle",   role:"Corner bk", armHP:10,armKP:2,armOt:1, derHP:10,derKP:1,derOt:0, group:"recycler"},
+  {name:"J. McCarron",  role:"Sub fwd",   armHP:9,armKP:5,armOt:0,  derHP:3,derKP:3,derOt:0,  group:"kicker", subNote:"Sub both games"},
+  {name:"D. Byrne",     role:"Full back",  armHP:7,armKP:3,armOt:0,  derHP:5,derKP:2,derOt:0,  group:"kicker"},
+  {name:"O. McGorman",  role:"Half fwd",   armHP:9,armKP:1,armOt:1,  derHP:6,derKP:0,derOt:0,  group:"recycler"},
+  {name:"S. Mooney",    role:"Full fwd",   armHP:9,armKP:1,armOt:0,  derHP:2,derKP:4,derOt:0,  group:"kicker"},
+  {name:"R. O'Toole",   role:"Corner bk",  armHP:7,armKP:1,armOt:0,  derHP:7,derKP:1,derOt:0,  group:"recycler"},
+  {name:"R. Beggan",    role:"GK",         armHP:2,armKP:1,armOt:0,  derHP:2,derKP:6,derOt:1,  group:"kicker"},
+  {name:"D. McElearney",role:"Sub (HT)",   armHP:9,armKP:0,armOt:0,  derHP:0,derKP:0,derOt:0,  group:"recycler"},
+  {name:"R. McAnespie", role:"Sub",        armHP:5,armKP:0,armOt:0,  derHP:0,derKP:0,derOt:0,  group:"recycler"},
+  {name:"D. Garland",   role:"Fwd/Sub",    armHP:3,armKP:0,armOt:1,  derHP:1,derKP:1,derOt:0,  group:"recycler"},
+  {name:"C. Dowd",      role:"Wing back",  armHP:0,armKP:0,armOt:0,  derHP:2,derKP:0,derOt:0,  group:"recycler"},
+  {name:"B. McCaul",    role:"Fwd/Sub",    armHP:0,armKP:0,armOt:0,  derHP:1,derKP:1,derOt:0,  group:"recycler"},
+];
+PDATA.forEach(p => {
+  p.armTotal = p.armHP + p.armKP + p.armOt;
+  p.derTotal = p.derHP + p.derKP + p.derOt;
+  p.total = p.armTotal + p.derTotal;
+  const allHP = p.armHP + p.derHP, allKP = p.armKP + p.derKP;
+  p.hpPct = p.total > 0 ? Math.round(allHP / p.total * 100) : 0;
+  p.kpPct = p.total > 0 ? Math.round(allKP / p.total * 100) : 0;
+  p.diff = p.derTotal - p.armTotal;
+});
+
+let possBuilt = false;
+function buildPossTable() {
+  possBuilt = true;
+  const groups = [
+    {label:'Core recyclers — hand pass dominant', players: PDATA.filter(p => p.group==='recycler' && p.total >= 8)},
+    {label:'Kickers & distribution outlets',      players: PDATA.filter(p => p.group==='kicker' && p.total >= 5)},
+    {label:'Secondary / rotation',                players: PDATA.filter(p => p.total < 8 && p.total > 0)}
+  ];
+  const tb = document.getElementById('poss-tbody');
+  groups.forEach(g => {
+    const hdr = document.createElement('tr');
+    hdr.innerHTML = `<td colspan="7" style="padding:0;border:none;"><div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 10px;background:var(--bg3);border-top:.5px solid var(--border2);border-bottom:.5px solid var(--border2);">${g.label}</div></td>`;
+    tb.appendChild(hdr);
+    g.players.sort((a,b) => b.total - a.total).forEach(p => {
+      const diffCls = p.diff > 3 ? 'diff-up' : p.diff < -8 ? 'diff-dn' : 'diff-nt';
+      const diffStr = p.diff > 0 ? '+'+p.diff : ''+p.diff;
+      const subTag = p.subNote ? `<span class="tag tag-sub" style="font-size:9px;margin-left:4px;">${p.subNote}</span>` : '';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div style="font-size:13px;font-weight:600;color:var(--cream);">${p.name}${subTag}</div><div style="font-size:10px;color:var(--muted);">${p.role}</div></td>
+        <td style="text-align:right;">
+          <div class="gcell">
+            <span class="gnum" style="color:var(--orange);">${p.armTotal > 0 ? p.armTotal : '—'}</span>
+            ${p.armTotal > 0 ? `<div class="gsubs"><span class="gs gs-hp">HP ${p.armHP}</span><span class="gs gs-kp">KP ${p.armKP}</span></div>` : ''}
+          </div>
+        </td>
+        <td style="text-align:right;">
+          <div class="gcell">
+            <span class="gnum" style="color:var(--red);">${p.derTotal > 0 ? p.derTotal : '—'}</span>
+            ${p.derTotal > 0 ? `<div class="gsubs"><span class="gs gs-hp">HP ${p.derHP}</span><span class="gs gs-kp">KP ${p.derKP}</span></div>` : ''}
+          </div>
+        </td>
+        <td style="text-align:right;font-size:14px;font-weight:600;color:var(--cream);">${p.total}</td>
+        <td style="text-align:right;"><span class="diff ${diffCls}">${p.diff > 0 ? '+' : ''}${p.diff}</span></td>
+        <td style="text-align:left;padding-left:10px;">
+          <div class="bar-wrap">
+            <div class="bar-row"><span class="bar-dot" style="background:#4a90d9;"></span><div class="bar-track"><div class="bar-fill" style="width:${p.hpPct}%;background:#4a90d9;"></div></div><span class="bar-val">${p.hpPct}%</span></div>
+            <div class="bar-row"><span class="bar-dot" style="background:#f0c040;"></span><div class="bar-track"><div class="bar-fill" style="width:${p.kpPct}%;background:#f0c040;"></div></div><span class="bar-val">${p.kpPct}%</span></div>
+          </div>
+        </td>`;
+      tb.appendChild(tr);
+    });
+  });
+}
+
+// ── PLAYER CARDS ──
+const PCARDS = [
+  {name:"S. O'Hanlon",  nums:"#12/13", role:"Half forward / Ball carrier #1", threat:"tag-red", threatLbl:"Priority target",
+   tot:55, hp:80, kp:16, arm:36, der:19,
+   note:"Monaghan's highest-volume carrier across both games. HP% dropped 89%→63% vs Derry — the clearest sign of game-plan adjustment. Central to system; disrupting him disrupts the team. Scorer too — 0-6 vs Armagh."},
+  {name:"C. McCarthy",  nums:"#13/21", role:"Full forward / Tight recycler",   threat:"tag-red", threatLbl:"Priority target",
+   tot:46, hp:93, kp:4, arm:31, der:15,
+   note:"93% hand pass across both games. Almost exclusively receives and recycles in tight space. No long-ball threat — press aggressively. 0-4 from play vs Armagh despite almost never kicking."},
+  {name:"M. Bannigan",  nums:"#11",    role:"Half forward / System anchor",    threat:"tag-red", threatLbl:"Priority target",
+   tot:42, hp:88, kp:12, arm:25, der:17,
+   note:"Consistent across both games and a genuine scoring threat — 1-5 vs Derry from a player primarily used as a recycler. Do not treat as possession-only. Hand-pass dominant but can kick."},
+  {name:"M. McCarville",nums:"#8",     role:"Midfielder / Recycler",           threat:"tag-red", threatLbl:"High volume",
+   tot:33, hp:91, kp:9, arm:23, der:10,
+   note:"96% HP vs Armagh, works in close quarters. Classic tight recycler — receives and offloads quickly. Reduced role vs Derry may reflect positional change. Represents the Monaghan recycler archetype."},
+  {name:"D. Ward",      nums:"#6",     role:"Wing back / Tactical indicator",  threat:"tag-amber", threatLbl:"Tactical watch",
+   tot:29, hp:66, kp:31, arm:8, der:21,
+   note:"Subbed off HT (45 min) vs Armagh — 8 Armagh touches are first-half only. Derry profile is the real picture: 21 touches, 9 kick passes (joint highest), peaks 60–75 min. His early role and usage signals which game plan Monaghan are in."},
+  {name:"A. Carey",     nums:"#5/7",   role:"Wing back / Kicking option",      threat:"tag-amber", threatLbl:"Kicking option",
+   tot:32, hp:66, kp:31, arm:24, der:8,
+   note:"Different role each game — wing back vs Armagh (#5), half back vs Derry (#7), subbed at 51 in Derry game. 31% kick pass rate — genuine dual threat. Drop-off vs Derry explained by earlier sub and positional change."},
+  {name:"K. Gallagher", nums:"#9/10",  role:"Midfielder / Pure conduit",       threat:"tag-green", threatLbl:"Press target",
+   tot:28, hp:100, kp:0, arm:18, der:10,
+   note:"100% hand pass across 28 possessions in two games — never kicked once. Press aggressively, zero risk of long ball response. Exists solely to receive and hand off. Ideal player for a press trap to spring on."},
+  {name:"J. McCarron",  nums:"#25",    role:"Impact sub / Forward",            threat:"tag-amber", threatLbl:"Impact sub",
+   tot:20, hp:60, kp:40, arm:14, der:6,
+   note:"Confirmed sub both games: on 45 min vs Armagh, 55 min vs Derry. Zero pre-60 possession fully explained. 40% kick pass rate — highest of any outfield player. 0-3 in both games off the bench. A genuine scoring threat when introduced, not a recycler."},
+];
+
+let cardsBuilt = false;
+function buildPlayerCards() {
+  cardsBuilt = true;
+  const grid = document.getElementById('player-cards-grid');
+  PCARDS.forEach(p => {
+    const c = document.createElement('div');
+    c.className = 'pcard';
+    c.innerHTML = `
+      <div class="pcard-head">
+        <div class="p-number">${p.nums}</div>
+        <div class="p-info">
+          <div class="p-name">${p.name}</div>
+          <div class="p-role">${p.role}</div>
+        </div>
+        <span class="tag ${p.threat}" style="margin-left:auto;align-self:flex-start;">${p.threatLbl}</span>
+      </div>
+      <div class="pcard-body">
+        <div class="p-stats">
+          <div class="pstat"><div class="pstat-val">${p.tot}</div><div class="pstat-lbl">Touches</div></div>
+          <div class="pstat"><div class="pstat-val" style="color:#4a90d9;">${p.hp}%</div><div class="pstat-lbl">Hand pass</div></div>
+          <div class="pstat"><div class="pstat-val" style="color:#f0c040;">${p.kp}%</div><div class="pstat-lbl">Kick pass</div></div>
+        </div>
+        <div class="bar-wrap" style="margin-bottom:10px;">
+          <div class="bar-row"><span class="bar-dot" style="background:var(--orange);"></span><div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${Math.round(p.arm/55*100)}%;background:var(--orange);height:100%;"></div></div><span class="bar-val" style="color:var(--orange);">${p.arm}</span></div>
+          <div class="bar-row"><span class="bar-dot" style="background:var(--red);"></span><div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${Math.round(p.der/55*100)}%;background:var(--red);height:100%;"></div></div><span class="bar-val" style="color:var(--red);">${p.der}</span></div>
+        </div>
+        <div class="p-note">${p.note}</div>
+      </div>`;
+    grid.appendChild(c);
+  });
+}
+
+// ── TIMELINE ──
+const TL_BINS = ['0-15','15-30','30-45','45-60','60-75','75-90','90-105','105-120'];
+const TL_DATA = {
+  "S.O'Hanlon":   {armagh:[7,4,7,4,6,2,2,4],derry:[3,1,4,3,1,1,3,3]},
+  'M.Bannigan':   {armagh:[6,5,2,2,1,2,5,2],derry:[3,2,3,2,1,2,3,1]},
+  'C.McCarthy':   {armagh:[2,7,2,4,2,2,6,6],derry:[2,1,3,1,1,3,2,1]},
+  'M.McCarville': {armagh:[5,4,4,3,1,1,2,1],derry:[1,1,1,1,1,3,1,1]},
+  'K.Gallagher':  {armagh:[3,3,4,1,3,3,1,0],derry:[1,0,3,0,1,1,2,2]},
+  'D.Ward':       {armagh:[4,3,1,0,0,0,0,0],derry:[3,2,3,1,6,1,2,3]},
+  'A.Carey':      {armagh:[1,1,5,0,4,3,1,7],derry:[1,2,2,2,0,1,0,0]},
+  'J.McCarron':   {armagh:[0,0,0,0,3,4,4,3],derry:[0,0,0,0,0,0,2,4]},
+  'A.Woods':      {armagh:[3,1,2,1,1,4,5,0],derry:[1,2,1,3,0,1,0,0]},
+  'K.Lavelle':    {armagh:[0,0,3,2,0,2,3,2],derry:[1,1,0,1,2,2,3,1]},
+  'R.Beggan':     {armagh:[0,0,0,1,0,0,0,2],derry:[1,2,1,0,0,0,2,2]},
+  'S.Mooney':     {armagh:[0,0,0,0,1,3,2,3],derry:[1,1,1,3,0,0,0,0]}
+};
+const TL_COLORS = ['#4a90d9','#e8a020','#3dba7a','#b97ff5','#f06090','#40c8c8','#f0c040','#88aaff','#ff9060','#60d080','#d0a060','#e8840a'];
+const TL_PLAYERS = Object.keys(TL_DATA);
+const TL_OBS = {
+  "S.O'Hanlon":  {sub:null, note:"<strong>S. O'Hanlon</strong> — strong early influence (0–15, 30–45) both games. Volume dips 75–90 in both — potential fatigue or being pressed out. Resurges late vs Armagh in extra time. Subbed off at HT of extra time vs Derry."},
+  'M.Bannigan':  {sub:null, note:"<strong>M. Bannigan</strong> — front-loaded (0–30), tails off mid-game but resurges 90–105 vs Armagh. One of few players to maintain consistent presence across both full games."},
+  'C.McCarthy':  {sub:null, note:"<strong>C. McCarthy</strong> — peaks 15–30 vs Armagh, strong late presence 90–120. More even vs Derry. Grows into games rather than tiring."},
+  'M.McCarville':{sub:null, note:"<strong>M. McCarville</strong> — busiest in first 45 min, clear drop-off second half both games. Possession work is predominantly done before half-time."},
+  'K.Gallagher': {sub:null, note:"<strong>K. Gallagher</strong> — even across first 75 min vs Armagh then disappears 90+. Moderate vs Derry with late involvement. No dominant time-period pattern."},
+  'D.Ward':      {sub:"off HT (45) vs Armagh", subType:"off", note:"<strong>D. Ward</strong> — confirmed off at HT vs Armagh. His Armagh line (first half only) is flat from 45 onwards. Derry is the real full-game profile: peaks 60–75 with 6 possessions, consistent into extra time."},
+  'A.Carey':     {sub:"off 51 min vs Derry", subType:"off", note:"<strong>A. Carey</strong> — extra time spike (7 possessions 105–120 vs Armagh, likely positional change). Derry drop-off from 45 min explained by sub at 51."},
+  'J.McCarron':  {sub:"sub on 45 vs Armagh, 55 vs Derry", subType:"sub", note:"<strong>J. McCarron</strong> — sub in both games (45 min vs Armagh, 55 min vs Derry). Zero pre-60 touches fully explained. 14 possessions from 60 min onwards vs Armagh — strong sub impact. Scoring threat, not a recycler."},
+  'A.Woods':     {sub:"off 55 min vs Derry", subType:"off", note:"<strong>A. Woods</strong> — grows into games vs Armagh, peaking 90–105. Derry disappearance after 60 min explained by sub off at 55."},
+  'K.Lavelle':   {sub:"off 60 min vs Derry", subType:"off", note:"<strong>K. Lavelle</strong> — absent 0–30 vs Armagh then consistent. Derry drop-off from 60 min confirmed by sub (McElearney on at 60)."},
+  'R.Beggan':    {sub:null, note:"<strong>R. Beggan</strong> — minimal vs Armagh (1 kick pass), active early and late vs Derry. Matches confirmed shift to kick-out distribution vs Derry. Scoring danger from long range."},
+  'S.Mooney':    {sub:"sub on 51 vs Armagh; started, off 45 vs Derry", subType:"both", note:"<strong>S. Mooney</strong> — opposite profiles: active 45–90 vs Armagh (sub on at 51), busy 0–45 vs Derry (starter subbed off at 45 for Garland). Different role and pitch time each game."}
+};
+
+let tlGame_='both', tlType_='line', tlActive=['S.O\'Hanlon','M.Bannigan','D.Ward'], tlChart=null, tlBuilt=false;
+
+function tlBuildBtns() {
+  const c = document.getElementById('tl-btns'); c.innerHTML = '';
+  TL_PLAYERS.forEach((p,i) => {
+    const obs = TL_OBS[p];
+    const col = TL_COLORS[i];
+    const b = document.createElement('button');
+    b.className = 'pb' + (tlActive.includes(p) ? ' active' : '');
+    b.setAttribute('data-p', p);
+    let tagHtml = '';
+    if(obs.sub) tagHtml = `<span class="tag ${obs.subType==='sub'?'tag-sub':obs.subType==='off'?'tag-off':'tag-amber'}" style="font-size:9px;margin-left:2px;">${obs.subType==='sub'?'↑':'↓'}</span>`;
+    b.innerHTML = `<span class="pb-dot" style="background:${col};"></span>${p}${tagHtml}`;
+    b.onclick = () => tlToggle(p, b);
+    c.appendChild(b);
+  });
+}
+
+function tlToggle(p, btn) {
+  if(tlActive.includes(p)) { if(tlActive.length===1) return; tlActive=tlActive.filter(x=>x!==p); btn.classList.remove('active'); }
+  else { tlActive.push(p); btn.classList.add('active'); }
+  tlRender();
+}
+function tlGame(g, el) {
+  tlGame_=g;
+  document.querySelectorAll('.tl-controls .tl-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const leg = document.getElementById('tl-legend');
+  if(g==='both') leg.innerHTML='<span class="tl-leg"><span class="tl-sq" style="background:var(--orange);"></span>vs Armagh (solid)</span><span class="tl-leg"><span class="tl-sq" style="background:var(--red);"></span>vs Derry (dashed)</span>';
+  else leg.innerHTML=`<span class="tl-leg"><span class="tl-sq" style="background:${g==='armagh'?'var(--orange)':'var(--red)'};"></span>vs ${g==='armagh'?'Armagh':'Derry'}</span>`;
+  tlRender();
+}
+function tlType(t, el) {
+  tlType_=t;
+  document.querySelectorAll('#tl-line,#tl-bar').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); tlRender();
+}
+function tlGetDS() {
+  const ds = [];
+  tlActive.forEach(p => {
+    const c = TL_COLORS[TL_PLAYERS.indexOf(p)];
+    if(tlGame_==='both'||tlGame_==='armagh') ds.push({label:`${p} (Arm)`,data:TL_DATA[p].armagh,borderColor:c,backgroundColor:c+'33',borderWidth:tlType_==='line'?2.5:undefined,pointRadius:tlType_==='line'?4:0,borderDash:[],tension:0.3,fill:false});
+    if(tlGame_==='both'||tlGame_==='derry')  ds.push({label:`${p} (Der)`,data:TL_DATA[p].derry, borderColor:c,backgroundColor:c+'22',borderWidth:tlType_==='line'?2:undefined,  pointRadius:tlType_==='line'?3:0,borderDash:tlGame_==='both'?[5,3]:[],tension:0.3,fill:false});
+  });
+  return ds;
+}
+function tlRender() {
+  if(tlChart) tlChart.destroy();
+  tlChart = new Chart(document.getElementById('tlChart'), {
+    type: tlType_==='bar'?'bar':'line',
+    data: {labels:TL_BINS, datasets:tlGetDS()},
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a1a1a',titleColor:'#fff',bodyColor:'#ccc',borderColor:'rgba(255,255,255,.15)',borderWidth:1,padding:10,callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.raw} possessions`}}},
+      scales:{
+        x:{ticks:{color:'#666',font:{size:11}},grid:{color:'rgba(255,255,255,.04)'}},
+        y:{beginAtZero:true,ticks:{color:'#666',font:{size:11},stepSize:1},grid:{color:'rgba(255,255,255,.05)'}}
+      }
+    }
+  });
+  const obs = document.getElementById('tl-obs-container');
+  obs.innerHTML = '';
+  tlActive.forEach(p => {
+    const o = TL_OBS[p], c = TL_COLORS[TL_PLAYERS.indexOf(p)];
+    const d = document.createElement('div');
+    d.className = 'tl-obs';
+    d.style.borderLeftColor = c;
+    d.style.background = c + '14';
+    let subTag = '';
+    if(o.sub) subTag = `<span class="tag ${o.subType==='sub'?'tag-sub':o.subType==='off'?'tag-off':'tag-amber'}" style="margin-left:8px;">${o.sub}</span>`;
+    d.innerHTML = o.note + subTag;
+    obs.appendChild(d);
+  });
+  if(!obs.children.length) obs.innerHTML = '<div style="font-size:13px;color:var(--muted);">Select a player above to see observations.</div>';
+}
+
+window.showTab=showTab; window.tlGame=tlGame; window.tlType=tlType;
+</script>
+</body>
+</html>
